@@ -103,3 +103,29 @@
 * **Автор:** Исламова Вероника Валерьевна, группа ИТ-7
 * **GitHub:** https://github.com/eritenshi/store-cli
 
+## Команды для демонстрации и проверки на защите
+
+### 1. Вывод архитектуры (структуры) проекта в терминале PowerShell
+
+    Get-ChildItem -Recurse -Name | Where-Object { $_ -notmatch '(\.venv|\.git|__pycache__|\.idea)' }
+
+### 2. Справка CLI и запуск модульных тестов
+
+    python main.py --help
+    python -m unittest discover tests -v
+
+### 3. Запуск всех режимов работы (`process`, `analyze`, `stats`)
+
+    python main.py -i data/input.json -o data/output.json --mode process --category "Электроника" --discount 10 --tax 0.20 -v
+    python main.py -i data/input.json --mode analyze --category "Электроника" --discount 10
+    python main.py -i data/input.json --mode stats
+
+### 4. Проверка негативных сценариев (коды выхода 1, 0, 3, 2) и журнала `app.log`
+
+    python main.py -i missing.json; echo "Код выхода: $LASTEXITCODE"
+    python main.py -i data/; echo "Код выхода: $LASTEXITCODE"
+    "" | Out-File -Encoding utf8 data/empty.json; python main.py -i data/empty.json; echo "Код выхода: $LASTEXITCODE"
+    "{ broken" | Out-File -Encoding utf8 data/broken.json; python main.py -i data/broken.json; echo "Код выхода: $LASTEXITCODE"
+    "[]" | Out-File -Encoding utf8 data/readonly.json; attrib +R data/readonly.json; python main.py -i data/input.json -o data/readonly.json; echo "Код выхода: $LASTEXITCODE"
+    attrib -R data/readonly.json; Remove-Item data/empty.json, data/broken.json, data/readonly.json
+    Get-Content data/app.log -Tail 15 -Encoding UTF8
