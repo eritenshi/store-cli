@@ -129,3 +129,4 @@
     "[]" | Out-File -Encoding utf8 data/readonly.json; attrib +R data/readonly.json; python main.py -i data/input.json -o data/readonly.json; echo "Код выхода: $LASTEXITCODE"
     attrib -R data/readonly.json; Remove-Item data/empty.json, data/broken.json, data/readonly.json
     Get-Content data/app.log -Tail 15 -Encoding UTF8
+
