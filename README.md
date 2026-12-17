@@ -18,8 +18,8 @@
     ├── main.py
     ├── data/
     │   ├── input.json
-    │   ├── output.json        # игнорируется Git
-    │   └── app.log            # игнорируется Git
+    │   ├── output.json        #игнорируется Git
+    │   └── app.log            #игнорируется Git
     ├── src/
     │   └── storecli/
     │       ├── __init__.py
