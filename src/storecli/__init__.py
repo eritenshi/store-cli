@@ -24,4 +24,3 @@ __all__ = [
     "retry",
     "__version__",
 ]
-git config --global user.name "eritenshi"
